@@ -476,13 +476,14 @@ function trackLlamar(ubicacion) {
 // WhatsApp: primero preguntamos el motivo. Evita los envíos accidentales del botón
 // (4,5 toques por persona en agosto) y separa clientes de quien busca empleo.
 var waUbicacion = '';
+// 30-11-2026: el 72 % abandonaba en la hoja de motivo, así que WhatsApp abre directo.
+// La hoja (elegirMotivo) se conserva por si hay que volver a ella.
 function abrirWhatsApp(ev, ubicacion) {
   if (ev) ev.preventDefault();
   waUbicacion = ubicacion || '';
-  gtag('event', 'abrir_hoja_whatsapp', {ubicacion: waUbicacion});
-  var hoja = document.getElementById('wa-sheet');
-  hoja.hidden = false;
-  hoja.querySelector('button').focus();
+  gtag('event', 'click_whatsapp', {ubicacion: waUbicacion, motivo: 'directo'});
+  gtag('event', 'conversion', {'send_to': 'AW-18378422950/tcRaCJvmpuMcEKb1wbtE', 'value': 1.0, 'currency': 'EUR'});
+  window.open('https://wa.me/34664466016', '_blank', 'noopener');
   return false;
 }
 function cerrarWhatsApp() { document.getElementById('wa-sheet').hidden = true; }
